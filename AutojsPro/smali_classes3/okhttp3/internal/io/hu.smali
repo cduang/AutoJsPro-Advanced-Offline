@@ -37,8 +37,6 @@
     iget-object p1, p0, Lokhttp3/internal/io/hu;->ၥ:Lorg/autojs/autojs/ui/error/ErrorReportActivity;
 
     .line 1
-    invoke-static {p1}, Lcom/stardust/autojs/join;->joinQQGroup(Landroid/app/Activity;)Z
-
     invoke-virtual {p1}, Lorg/autojs/autojs/ui/error/ErrorReportActivity;->ޞ()V
 
     return-void

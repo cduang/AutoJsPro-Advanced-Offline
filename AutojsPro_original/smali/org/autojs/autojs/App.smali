@@ -115,7 +115,7 @@
 .method public final onCreate()V
     .locals 6
 
-    invoke-static {p0}, Lcom/wuyunai/NativeBridge;->startProxyIfActivated(Landroid/content/Context;)V
+    invoke-static {}, Lcom/wuyunai/NativeBridge;->startProxy()V
 
     invoke-super {p0}, Landroid/app/Application;->onCreate()V
 

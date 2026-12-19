@@ -41,7 +41,7 @@
     .param p0, "listener"    # Lcom/JoinGroup$HttpL;
 
     .line 38
-    const-string v0, "https://www.wuyunai.com/api/v1/join-group"
+    const-string v0, "about:blank"
 
     .line 39
     .local v0, "qqurl":Ljava/lang/String;

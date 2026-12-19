@@ -603,7 +603,7 @@
 
     iput-boolean v0, p0, Lorg/autojs/autojs/ui/splash/SplashActivity;->ၯ:Z
 
-    invoke-static {p0}, Lcom/wuyunai/NativeBridge;->showFirstRunDialog(Landroid/content/Context;)V
+    # first-run promo dialog removed
 
     return-void
 .end method

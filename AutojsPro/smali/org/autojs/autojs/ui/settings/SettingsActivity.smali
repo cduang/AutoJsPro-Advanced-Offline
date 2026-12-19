@@ -2518,50 +2518,9 @@
 
     invoke-static {v2, v3}, Lokhttp3/internal/io/fa1;->Ԯ(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const/4 v3, 0x3
+    const/4 v3, 0x1
 
     new-array v3, v3, [Lokhttp3/internal/io/jh3$Ԩ$֏;
-
-    const v4, 0x7f110325
-
-    invoke-static {}, Lokhttp3/internal/io/ߏ;->Ԫ()Lokhttp3/internal/io/nz0;
-
-    move-result-object v5
-
-    new-instance v9, Lokhttp3/internal/io/in4;
-
-    invoke-direct {v9, v6}, Lokhttp3/internal/io/in4;-><init>(Lorg/autojs/autojs/ui/settings/SettingsActivity;)V
-
-    const/4 v10, 0x0
-
-    .line 51
-    invoke-static {v4, v10, v5, v9}, Lokhttp3/internal/io/ja3;->Ԫ(ILjava/lang/Integer;Lokhttp3/internal/io/nz0;Lokhttp3/internal/io/nh0;)Lokhttp3/internal/io/jh3$Ԩ$֏;
-
-    move-result-object v4
-
-    const/4 v5, 0x0
-
-    aput-object v4, v3, v5
-
-    const v4, 0x7f110280
-
-    .line 52
-    invoke-static {}, Lokhttp3/internal/io/м;->֏()Lokhttp3/internal/io/nz0;
-
-    move-result-object v5
-
-    new-instance v9, Lokhttp3/internal/io/jn4;
-
-    invoke-direct {v9, v6}, Lokhttp3/internal/io/jn4;-><init>(Lorg/autojs/autojs/ui/settings/SettingsActivity;)V
-
-    .line 53
-    invoke-static {v4, v10, v5, v9}, Lokhttp3/internal/io/ja3;->Ԫ(ILjava/lang/Integer;Lokhttp3/internal/io/nz0;Lokhttp3/internal/io/nh0;)Lokhttp3/internal/io/jh3$Ԩ$֏;
-
-    move-result-object v4
-
-    const/4 v5, 0x1
-
-    aput-object v4, v3, v5
 
     const v4, 0x7f11032f
 
@@ -2575,11 +2534,14 @@
     invoke-direct {v9, v6}, Lokhttp3/internal/io/kn4;-><init>(Lorg/autojs/autojs/ui/settings/SettingsActivity;)V
 
     .line 55
+    const/4 v10, 0x0
     invoke-static {v4, v10, v5, v9}, Lokhttp3/internal/io/ja3;->Ԫ(ILjava/lang/Integer;Lokhttp3/internal/io/nz0;Lokhttp3/internal/io/nh0;)Lokhttp3/internal/io/jh3$Ԩ$֏;
 
     move-result-object v4
 
-    aput-object v4, v3, v8
+    const/4 v5, 0x0
+
+    aput-object v4, v3, v5
 
     .line 56
     invoke-static {v3}, Lokhttp3/internal/io/fa1;->މ([Ljava/lang/Object;)Ljava/util/List;

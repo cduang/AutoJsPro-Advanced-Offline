@@ -2498,8 +2498,6 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/JoinGroup;->joinQQGroup(Landroid/app/Activity;)V
-
     :goto_3
     return-void
 

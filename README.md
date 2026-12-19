@@ -4,9 +4,7 @@
 <h1 align="center">AutoJsPro - 离线版</h1>
 <h4 align="center">基于版本9.3.11-0 进行脱壳 去除校验 破解版</h4>
 
-[![Author: 老猫](https://img.shields.io/badge/作者-老猫-blue.svg?style=for-the-badge)](https://www.wuyunai.com)
-
-[![Version](https://img.shields.io/badge/Auto.Js_Pro-9.3.11-orange.svg?style=for-the-badge)](https://www.wuyunai.com)
+[![Version](https://img.shields.io/badge/Auto.Js_Pro-9.3.11-orange.svg?style=for-the-badge)]
 
 [![Docs](https://img.shields.io/badge/Auto.Js_Pro-文档-green.svg?style=for-the-badge)](https://pro.autojs.run/docs) https://pro.autojs.run/docs
 
@@ -129,10 +127,4 @@ python build.py -v
 
 感谢 [L-JINBIN/ApkDataMultiplexing](https://github.com/L-JINBIN/ApkDataMultiplexing) 开源的 **APK 数据复用优化**（Data Multiplexing）方案与工具；本仓库可选的 `bin/ApkDataMultiplexing.jar` 即基于该项目思路，用于在过签包等场景下压缩与原始包重复资源带来的体积膨胀。原理与签名注意事项见上游仓库说明。
 
-## 社区
-
-QQ群: 1065375789
-
 ---
-
-本仓库仅供学习交流使用，请遵守法律法规

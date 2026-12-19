@@ -28,8 +28,6 @@
 
     iget-object p1, p0, Lokhttp3/internal/io/gu;->ၥ:Lorg/autojs/autojs/ui/error/ErrorReportActivity;
 
-    invoke-static {p1}, Lcom/JoinGroup;->joinQQGroup(Landroid/app/Activity;)V
-
     sget-object p2, Lorg/autojs/autojs/ui/error/ErrorReportActivity;->ၦ:Landroid/util/SparseIntArray;
 
     const-string p2, "this$0"

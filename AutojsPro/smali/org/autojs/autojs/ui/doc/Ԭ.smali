@@ -42,8 +42,6 @@
     .line 1
     iget-object v0, p0, Lorg/autojs/autojs/ui/doc/Ԭ;->ၥ:Lorg/autojs/autojs/ui/doc/DocumentationActivity;
 
-    invoke-static {v0}, Lcom/JoinGroup;->joinQQGroup(Landroid/app/Activity;)V
-
     .line 5
     sget-object v0, Lokhttp3/internal/io/lx5;->Ϳ:Lokhttp3/internal/io/lx5;
 
