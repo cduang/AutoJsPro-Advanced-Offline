@@ -74,16 +74,21 @@ jobs:
             exit 1
           fi
 
-      - name: Prepare original.apk placeholder
+      - name: Restore original.apk from repository archive
         run: |
-          # build.py 仅在步骤 0 检查 assets/original.apk，后续打包并不使用它；
-          # 原蓝奏云解析地址在 CI 环境不可达，这里创建占位文件跳过下载等待。
-          for d in AutojsPro AutojsPro_original; do
-            mkdir -p "$d/assets"
-            if [ ! -s "$d/assets/original.apk" ]; then
-              printf 'placeholder' > "$d/assets/original.apk"
-            fi
-          done
+          # App 启动时会读取 assets/original.apk 作为原始包资源；必须是有效 APK。
+          # 原下载地址在 CI 环境不可达，这里从仓库内压缩存档还原。
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile('bin/original.apk.zip') as z:
+              data = z.read('original.apk')
+          for d in ('AutojsPro', 'AutojsPro_original'):
+              target = Path(d) / 'assets' / 'original.apk'
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              print(f'{target}: {target.stat().st_size} bytes')
+          PY
 
       - name: Build signed APK (AutojsPro)
         run: python build.py -i AutojsPro -o AutoJsPro-signed.apk
