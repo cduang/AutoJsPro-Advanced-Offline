@@ -1,12 +1,14 @@
 # 在 GitHub 云端构建：AutojsPro（默认改版）与 AutojsPro_original 各生成一份已签名 APK
 #
-# 使用前请在仓库 Settings → Secrets and variables → Actions 中配置：
+# 签名密钥（可选）：在仓库 Settings → Secrets and variables → Actions 中配置：
 #   KEYSTORE_BASE64  本地 autojspro.jks 的 Base64（单行、无换行）。
 #                    Linux/macOS: base64 -w0 autojspro.jks
 #                    Windows PowerShell: [Convert]::ToBase64String([IO.File]::ReadAllBytes('autojspro.jks'))
 #   KEYSTORE_PASS    密钥库密码
 #   KEY_PASS         密钥密码
 #   KEY_ALIAS        密钥别名
+# 未配置时会在 CI 中自动生成一份临时自签名密钥，仅用于本次构建。
+# 若需固定签名（便于后续升级安装），请配置上述 Secrets。
 #
 # 触发方式：
 #   · Actions → Build APK → Run workflow：只构建并上传 Artifact，不创建 Release
@@ -27,9 +29,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
-      KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
-      KEY_PASS: ${{ secrets.KEY_PASS }}
-      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS || 'AutoJsPro2026!' }}
+      KEY_PASS: ${{ secrets.KEY_PASS || 'AutoJsPro2026!' }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'autojspro' }}
       _JAVA_OPTIONS: -Xmx6g
     steps:
       - name: Checkout
@@ -51,18 +53,24 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Prepare keystore from secret
+      - name: Prepare keystore (secret or temporary)
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           set -e
-          if [ -z "$KEYSTORE_B64" ]; then
-            echo "::error::未配置 Secret KEYSTORE_BASE64。请将 autojspro.jks 做 Base64 后写入仓库 Secrets。"
-            exit 1
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > autojspro.jks
+          else
+            echo "::warning::未配置 KEYSTORE_BASE64，本次构建将使用临时自签名密钥；如需固定签名请配置仓库 Secrets。"
+            keytool -genkeypair -v \
+              -keystore autojspro.jks \
+              -alias "$KEY_ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$KEYSTORE_PASS" -keypass "$KEY_PASS" \
+              -dname "CN=AutoJsPro Offline, OU=AutoJsPro, O=AutoJsPro, L=Unknown, ST=Unknown, C=CN"
           fi
-          echo "$KEYSTORE_B64" | base64 -d > autojspro.jks
           if [ ! -s autojspro.jks ]; then
-            echo "::error::解码后的 autojspro.jks 为空，请检查 KEYSTORE_BASE64 是否正确。"
+            echo "::error::autojspro.jks 为空，请检查 KEYSTORE_BASE64 或密钥生成步骤。"
             exit 1
           fi
 
